@@ -18,3 +18,7 @@ test('empty input is rejected', () => {
   assert.throws(() => transform('  '));
   assert.notEqual(spawnSync(process.execPath, [cli], {input: ''}).status, 0);
 });
+test('characters are counted as graphemes', () => {
+  assert.equal(transform('10\n1 | \u{1F468}\u200D\u{1F469}\u200D\u{1F467}'), '1: 1.0 CPS · Within limit');
+  assert.equal(transform('10\n1 | e\u0301'), '1: 1.0 CPS · Within limit');
+});
